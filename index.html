@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
- <meta name="google-site-verification" content="bCVMIx_yNieCbyM1IwyJUISpDM8cH4kJdCVO5DMO7A4" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maximiliano Zacarias | Revisión independiente de propuestas de IA y desarrollo a medida</title>
 <meta name="description" content="¿Te ofrecieron un chatbot, una automatización o un sistema con IA? Reviso la propuesta y te digo si aplica a tu negocio. También desarrollo a medida. Primera reunión gratis.">
@@ -40,7 +39,7 @@
 <style>
 :root{--ink:#14161A;--panel:#1E2127;--paper:#F4F5F7;--white:#fff;--blue:#1F4FFF;--blueL:#86A2FF;--mute:#5B616B;--muteL:#A5ACB7;--line:#D9DCE1;--lineD:#343942;--head:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 1.05rem/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;font:400 1.05rem/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
@@ -50,10 +49,10 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.02em}
 .mute{color:var(--mute)}.dark .mute,.dark p{color:var(--muteL)}
 .btn{display:inline-block;padding:.95rem 1.6rem;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;transition:background .25s,transform .25s}
-.btn:hover{background:#163BCC;transform:translateY(-2px)}
+@media(hover:hover){.btn:hover{background:#163BCC;transform:translateY(-2px)}}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
-.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dark .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+@media(hover:hover){.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
+@media(hover:hover){.dark .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;z-index:60}
 header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .4s,background .3s}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:1.5rem}
@@ -69,7 +68,7 @@ header .btn{padding:.6rem 1.2rem;font-size:.92rem}
 #hero{min-height:100svh;display:flex;align-items:center;padding:8rem 0 4rem}
 #hero h1{max-width:13em;font-size:clamp(2.3rem,4.5vw,4rem)}
 .hg{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center}
-.rv{background:var(--ink);color:#fff;border-radius:16px;padding:1.4rem 1.5rem 1.6rem;font:.9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:22rem;box-shadow:0 0 0 8px #E3E6EA}
+.rv{background:var(--ink);color:#fff;border-radius:16px;padding:1.4rem 1.5rem 1.6rem;font:.9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:24rem;box-shadow:0 0 0 8px #E3E6EA}
 .rv-top{display:flex;align-items:center;gap:.6rem;color:var(--muteL);font-size:.8rem;padding-bottom:1rem;border-bottom:1px solid var(--lineD);margin-bottom:1.1rem}
 .rv-top em{margin-left:auto;font-style:normal}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--blueL);animation:pulse 1.6s infinite}
@@ -111,7 +110,7 @@ header .btn{padding:.6rem 1.2rem;font-size:.92rem}
 #ladder{background:var(--panel);color:#fff}
 .track{display:flex;width:max-content}
 .step{width:min(500px,86vw);min-height:70svh;padding:2.6rem 2.4rem;border-left:1px solid var(--lineD);display:flex;flex-direction:column}
-.step.intro{width:min(560px,86vw);border-left:0;padding-left:0;justify-content:center}
+.step.intro{width:min(560px,86vw);border-left:0;padding-left:max(1.25rem,calc((100vw - 1160px)/2));justify-content:center}
 .step:last-child{border-right:1px solid var(--lineD)}
 .step.intro h2{font-size:clamp(2rem,3.6vw,3rem)}
 .step.intro p{margin-top:1.2rem;color:var(--muteL)}
@@ -156,21 +155,28 @@ details p{padding:0 3rem 1.5rem 0;max-width:46rem;color:var(--mute)}
 #cal{margin:3rem auto 0;max-width:920px;background:#fff;border-radius:20px;padding:10px;border:1px solid var(--lineD);box-shadow:0 0 0 8px var(--panel);overflow:hidden;text-align:left}
 #cal iframe{width:100%;height:680px;border:0;display:block;border-radius:12px;background:#fff}
 .calnote{margin-top:2.4rem;font-size:.95rem;color:var(--muteL)}
-@media(max-width:899px){#cal{border-radius:14px;padding:6px;box-shadow:none}#cal iframe{height:640px}}
+@media(max-width:899px){#cal{border-radius:14px;padding:6px;box-shadow:none}#cal iframe{height:720px}}
 footer{background:var(--ink);color:var(--muteL);border-top:1px solid var(--lineD);padding:2rem 0;font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
 @media(max-width:899px){
  nav{display:none}
  .hg{grid-template-columns:1fr;gap:2.5rem}
- .rv{min-height:0}
+ .rv{min-height:25rem}
+ .hg>*{min-width:0}
+ header .wrap{gap:.8rem}
+ .logo{font-size:1rem}
+ header .btn{padding:.55rem 1rem;font-size:.88rem}
+ .lead{font-size:1.1rem}
+ .cta-row .btn{flex:1 1 100%;text-align:center}
+ details p{padding-right:0}
  .vs{grid-template-columns:1fr;gap:.5rem}
  .vs-head{display:none}
  .cases,.dev,.terms{grid-template-columns:1fr}
  .cases>div,.cases>div+div{padding:1.8rem 0;border-left:0;border-bottom:1px solid var(--line)}
  .track{width:100%;flex-direction:column}
- .step,.step.intro{width:100%;min-height:0;border-left:0;border-top:1px solid var(--lineD);padding-left:0;padding-right:0}
- .step.intro{border-top:0}
+ .step,.step.intro{width:100%;min-height:0;border-left:0;border-top:1px solid var(--lineD);padding:2.2rem 1.25rem}
+ .step.intro{border-top:0;padding-top:4.5rem;padding-bottom:2.5rem}
  .step:last-child{border-right:0}
  .dev .sticky{position:static}
  .about{flex-direction:column;align-items:flex-start}
@@ -238,7 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
 <section id="ladder">
  <div id="pin"><div class="track">
-  <article class="step intro wrap" style="margin:0;padding-left:max(1.25rem,calc((100vw - 1160px)/2))">
+  <article class="step intro">
    <h2>Consultoría: te ayudo a decidir.</h2>
    <p>No tienes que contratarme para construir nada. Empiezas gratis y avanzas solo si te sirve. Cada paso te deja una respuesta útil por sí mismo.</p>
   </article>
@@ -341,6 +347,7 @@ document.querySelectorAll('[data-photo]').forEach(el=>{
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ignoreMobileResize:true});
 let lenis=null;
 if(!reduce&&window.Lenis){
   lenis=new Lenis({lerp:.09});
